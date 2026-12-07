@@ -6,11 +6,11 @@ const channelId = "UCSJ4gkVC6NrvII8umztf0Ow"; // Lofi Girl Livestream as an exam
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Church Livestream</title>
+    <title>Quiet Time</title>
   </head>
   <body>
     <main>
-      <h1>Church Livestream</h1>
+      <h1>Quiet Time</h1>
       <p id="status">Checking for a livestream…</p>
       <button id="unmute-all" type="button">Unmute all streams</button>
       <div id="player"></div>
@@ -44,11 +44,11 @@ const channelId = "UCSJ4gkVC6NrvII8umztf0Ow"; // Lofi Girl Livestream as an exam
           const videoId = data.items?.[0]?.id?.videoId;
 
           if (!videoId) {
-            status.textContent = "No livestream is currently live.";
+            status.textContent = "No service is currently live.";
             return;
           }
 
-          status.textContent = "Livestream is live.";
+          status.textContent = "Services are live.";
           const iframe = document.createElement("iframe");
           iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
 
@@ -64,6 +64,20 @@ const channelId = "UCSJ4gkVC6NrvII8umztf0Ow"; // Lofi Girl Livestream as an exam
           status.textContent = "Could not check for a livestream.";
         }
       }
+
+      document.querySelector("#unmute-all").addEventListener("click", () => {
+        document.querySelectorAll("#player iframe").forEach((iframe) => {
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: "unMute", args: [] }),
+            "https://www.youtube.com"
+          );
+
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: "setVolume", args: [100] }),
+            "https://www.youtube.com"
+          );
+        });
+      });
 
       checkForLiveVideo();
     </script>
