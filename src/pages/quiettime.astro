@@ -12,6 +12,7 @@ const channelId = "UCSJ4gkVC6NrvII8umztf0Ow"; // Lofi Girl Livestream as an exam
     <main>
       <h1>Church Livestream</h1>
       <p id="status">Checking for a livestream…</p>
+      <button id="unmute-all" type="button">Unmute all streams</button>
       <div id="player"></div>
     </main>
 
@@ -49,7 +50,8 @@ const channelId = "UCSJ4gkVC6NrvII8umztf0Ow"; // Lofi Girl Livestream as an exam
 
           status.textContent = "Livestream is live.";
           const iframe = document.createElement("iframe");
-          iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1`;
+          iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+
           iframe.title = "Live YouTube stream";
           iframe.width = "560";
           iframe.height = "315";
